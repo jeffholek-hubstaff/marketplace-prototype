@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hubstaff Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#">
+          <img
+            class="brand__logo"
+            src="https://www.figma.com/api/mcp/asset/032fedd3-cd98-4f44-b045-cc496fa71494"
+            alt="Hubstaff"
+          />
+          <span class="brand__suffix">/Marketplace</span>
+        </a>
+        <nav class="nav">
+          <div class="nav__left">
+            <button class="nav__link">
+              Product
+              <svg
+                class="nav__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+                />
+              </svg>
+            </button>
+            <button class="nav__link">
+              Solutions
+              <svg
+                class="nav__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+                />
+              </svg>
+            </button>
+            <button class="nav__link">
+              Resources
+              <svg
+                class="nav__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="nav__right">
+            <div class="nav__cta">
+              <a class="btn btn--primary" href="#">Free 14-day trial</a>
+              <a class="btn btn--secondary" href="#">Become a partner</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <div class="tools-bar">
+      <div class="tools-bar__inner">
+        <a class="btn btn--secondary btn--small" href="page-2.html">Sidebar Page</a>
+        <button class="btn btn--secondary btn--small admin-inline" id="admin-toggle">
+          Admin
+        </button>
+      </div>
+    </div>
+
+    <main class="page page--with-tools">
+      <section class="hero">
+        <div class="hero__content">
+          <h1>Hubstaff Marketplace</h1>
+          <p>
+            Find the right tools and partners to make the most out of your Hubstaff
+            experience.
+          </p>
+          <label class="search">
+            <svg
+              class="search__icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="app-search"
+              placeholder="Search apps"
+              aria-label="Search apps"
+            />
+            <button
+              class="search__clear"
+              type="button"
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+          </label>
+        </div>
+      </section>
+
+      <section class="section" id="featured-section">
+        <h2>Featured apps</h2>
+        <div class="card-list" id="featured-list"></div>
+      </section>
+
+      <section class="filter">
+        <div>
+          <p class="filter__label">Categories</p>
+          <div class="filter__select-wrap">
+            <select class="filter__select" id="category-filter" aria-label="Categories">
+              <option value="all">All categories</option>
+              <option>Project Management</option>
+              <option>Communication & Collaboration</option>
+              <option>Task Automation / Workflow Tools</option>
+              <option>HRIS</option>
+              <option>Global Payment Tools</option>
+              <option>ATS</option>
+              <option>Hire with Near / EOR</option>
+              <option>Payroll</option>
+              <option>Cloud Storage</option>
+              <option>Identity & Device Management</option>
+              <option>Productivity Suite</option>
+              <option>Invoicing & Accounting</option>
+              <option>Expense Management</option>
+              <option>Password Managers</option>
+              <option>Device Management (MDM)</option>
+              <option>Employee Scheduling</option>
+              <option>Shift / Roster Apps</option>
+              <option>Helpdesk / Ticketing</option>
+              <option>Contractor Marketplaces</option>
+              <option>Background Checks</option>
+              <option>Performance Management</option>
+            </select>
+            <svg
+              class="filter__chevron"
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="filter__checkboxes">
+          <label class="checkbox">
+            <input type="checkbox" value="ALL" checked />
+            <span>All</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" value="EMEA" />
+            <span>EMEA</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" value="APAC" />
+            <span>APAC</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" value="NAM" />
+            <span>NAM</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" value="LATAM" />
+            <span>LATAM</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>All apps</h2>
+        <div class="card-grid" id="all-list"></div>
+        <div class="empty-state" id="all-empty" hidden>
+          <div class="empty-state__inner">
+            <svg
+              class="empty-state__icon"
+              viewBox="0 0 120 120"
+              role="img"
+              aria-hidden="true"
+            >
+              <rect x="12" y="18" width="96" height="84" rx="12" fill="#f3f4f6" />
+              <rect x="24" y="32" width="72" height="10" rx="5" fill="#e5e7eb" />
+              <rect x="24" y="50" width="48" height="10" rx="5" fill="#e5e7eb" />
+              <circle cx="78" cy="72" r="16" fill="#e5e7eb" />
+              <line
+                x1="88"
+                y1="82"
+                x2="104"
+                y2="98"
+                stroke="#cbd5f5"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <h3>No apps found</h3>
+            <p>Try adjusting your search or filters.</p>
+            <button class="btn btn--secondary" type="button" id="clear-filters">
+              Clear filters
+            </button>
+          </div>
+        </div>
+        <button class="load-more" id="load-more">Load more</button>
+      </section>
+
+      <section class="cta">
+        <div>
+          <h2>Partner with Hubstaff</h2>
+          <p>
+            Join our Partner Program to unlock earnings and drive workforce
+            productivity
+          </p>
+        </div>
+        <a class="btn btn--secondary" href="#">Become a partner</a>
+      </section>
+      <div class="admin-modal" id="admin-modal" aria-hidden="true">
+        <div class="admin-modal__overlay" id="admin-overlay"></div>
+        <section class="admin" role="dialog" aria-modal="true">
+          <div class="admin__header">
+            <h2>Admin: Manage Companies</h2>
+            <button class="admin__close" id="admin-close">Close</button>
+          </div>
+          <div class="admin__panel" id="admin-card-info">
+            <h3>Card information</h3>
+            <form class="admin__form" id="admin-form">
+              <input type="hidden" id="company-id" />
+              <label>
+                Name
+                <input type="text" id="company-name" required />
+              </label>
+              <label>
+                Logo URL
+                <input type="url" id="company-logo" placeholder="https://..." />
+              </label>
+              <label>
+                Categories (comma separated)
+                <input type="text" id="company-categories" required />
+              </label>
+              <label>
+                Regions (comma separated)
+                <input type="text" id="company-regions" required />
+              </label>
+              <label>
+                Website
+                <input
+                  type="url"
+                  id="company-website"
+                  placeholder="https://..."
+                  required
+                />
+              </label>
+              <div class="admin__actions">
+                <button class="btn btn--secondary" type="button" id="admin-clear">
+                  Clear
+                </button>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div class="admin__panel">
+            <div class="admin__featured">
+              <div class="admin__featured-header">
+                <div>
+                  <h3>Feature apps</h3>
+                  <p>Select up to three companies and set their order.</p>
+                </div>
+                <button
+                  class="btn btn--secondary btn--tiny admin__featured-clear"
+                  type="button"
+                  id="featured-clear"
+                >
+                  Clear featured
+                </button>
+              </div>
+              <div class="admin__featured-grid" id="featured-slots">
+              <div class="admin__featured-slot" data-slot="0">
+                <span>Slot 1</span>
+                <div class="admin__combobox" data-slot-box="0">
+                  <input
+                    type="text"
+                    class="admin__combobox-input"
+                    placeholder="Search apps"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="featured-listbox-0"
+                    data-slot-input="0"
+                  />
+                  <button
+                    type="button"
+                    class="admin__combobox-clear"
+                    aria-label="Clear slot 1"
+                    data-slot-clear="0"
+                  >
+                    ×
+                  </button>
+                  <ul
+                    class="admin__combobox-list"
+                    role="listbox"
+                    id="featured-listbox-0"
+                    data-slot-list="0"
+                  ></ul>
+                </div>
+              </div>
+              <div class="admin__featured-slot" data-slot="1">
+                <span>Slot 2</span>
+                <div class="admin__combobox" data-slot-box="1">
+                  <input
+                    type="text"
+                    class="admin__combobox-input"
+                    placeholder="Search apps"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="featured-listbox-1"
+                    data-slot-input="1"
+                  />
+                  <button
+                    type="button"
+                    class="admin__combobox-clear"
+                    aria-label="Clear slot 2"
+                    data-slot-clear="1"
+                  >
+                    ×
+                  </button>
+                  <ul
+                    class="admin__combobox-list"
+                    role="listbox"
+                    id="featured-listbox-1"
+                    data-slot-list="1"
+                  ></ul>
+                </div>
+              </div>
+              <div class="admin__featured-slot" data-slot="2">
+                <span>Slot 3</span>
+                <div class="admin__combobox" data-slot-box="2">
+                  <input
+                    type="text"
+                    class="admin__combobox-input"
+                    placeholder="Search apps"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="featured-listbox-2"
+                    data-slot-input="2"
+                  />
+                  <button
+                    type="button"
+                    class="admin__combobox-clear"
+                    aria-label="Clear slot 3"
+                    data-slot-clear="2"
+                  >
+                    ×
+                  </button>
+                  <ul
+                    class="admin__combobox-list"
+                    role="listbox"
+                    id="featured-listbox-2"
+                    data-slot-list="2"
+                  ></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="admin__panel">
+            <h3>Cards list</h3>
+            <div class="admin__list" id="admin-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script
+      src="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
+      defer
+    ></script>
+    <script src="data.js"></script>
+    <script>
+      const STORAGE_KEY = "marketplaceCompanies";
+      const FEATURED_KEY = "marketplaceFeatured";
+
+      const defaultCompanies = window.DEFAULT_COMPANIES || [];
+
+      const slugify = (value) =>
+        value
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+
+      const mergeCompanies = (stored) => {
+        const defaultsById = new Map(
+          defaultCompanies.map((company) => [company.id, company])
+        );
+        const merged = stored.map((company) => {
+          const defaults = defaultsById.get(company.id) || {};
+          return {
+            ...defaults,
+            ...company,
+            slug: company.slug || defaults.slug || slugify(company.name || ""),
+            description:
+              company.description ||
+              defaults.description ||
+              `${company.name} supports teams with connected workflows and reliable integrations.`,
+          };
+        });
+        const storedIds = new Set(stored.map((company) => company.id));
+        defaultCompanies.forEach((company) => {
+          if (!storedIds.has(company.id)) merged.push(company);
+        });
+        return merged;
+      };
+
+      const loadCompanies = () => {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultCompanies));
+          return [...defaultCompanies];
+        }
+        try {
+          return mergeCompanies(JSON.parse(stored));
+        } catch {
+          return [...defaultCompanies];
+        }
+      };
+
+      const saveCompanies = (companies) => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(companies));
+      };
+
+      const companyList = loadCompanies();
+      let featuredIds = [];
+      const featuredList = document.getElementById("featured-list");
+      const allList = document.getElementById("all-list");
+      const allEmpty = document.getElementById("all-empty");
+      const adminList = document.getElementById("admin-list");
+      const loadMoreBtn = document.getElementById("load-more");
+      const categoryFilter = document.getElementById("category-filter");
+      const featuredSection = document.getElementById("featured-section");
+      const appSearch = document.getElementById("app-search");
+      const searchClear = document.querySelector(".search__clear");
+      const featuredClear = document.getElementById("featured-clear");
+      const featuredSlots = document.getElementById("featured-slots");
+      const slotInputs = Array.from(
+        document.querySelectorAll("[data-slot-input]")
+      );
+      const slotLists = Array.from(
+        document.querySelectorAll("[data-slot-list]")
+      );
+      const slotClears = Array.from(
+        document.querySelectorAll("[data-slot-clear]")
+      );
+      const comboState = [0, 1, 2].map(() => ({
+        open: false,
+        query: "",
+        activeIndex: -1,
+      }));
+      const regionInputs = Array.from(
+        document.querySelectorAll(".filter__checkboxes input")
+      );
+      const itemsPerRow = 3;
+      const initialRows = 4;
+      const moreRows = 2;
+      let visibleCount = itemsPerRow * initialRows;
+
+      const renderCard = (company, showBadge) => {
+        const link = document.createElement("a");
+        link.className = "card-link";
+        link.href = `company.html?slug=${company.slug || company.id}`;
+        link.setAttribute("aria-label", `${company.name} details`);
+        link.addEventListener("keydown", (event) => {
+          if (event.key === " ") {
+            event.preventDefault();
+            link.click();
+          }
+        });
+
+        const card = document.createElement("article");
+        card.className = "card" + (showBadge ? " card--badge" : "");
+
+        const header = document.createElement("div");
+        header.className = "card__header";
+
+        const img = document.createElement("div");
+        img.className = "card__img";
+        if (company.logo) {
+          img.style.backgroundImage = `url(${company.logo})`;
+          img.classList.add("card__img--logo");
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = company.name;
+
+        header.appendChild(img);
+        header.appendChild(title);
+
+        if (showBadge) {
+          const badge = document.createElement("img");
+          badge.className = "card__badge";
+          badge.src =
+            "https://www.figma.com/api/mcp/asset/aeec2aef-78bb-4d3f-8299-0fb3741c1d25";
+          badge.alt = "";
+          header.appendChild(badge);
+        }
+
+        const description = document.createElement("p");
+        description.textContent = company.description || "";
+
+        const categories = document.createElement("div");
+        categories.className = "pill-row";
+        company.categories.forEach((category) => {
+          const pill = document.createElement("span");
+          pill.className = "pill pill--dark";
+          pill.textContent = category;
+          categories.appendChild(pill);
+        });
+
+        const regions = document.createElement("div");
+        regions.className = "pill-row";
+        company.regions.forEach((region) => {
+          const pill = document.createElement("span");
+          pill.className = "pill pill--light";
+          pill.textContent = region;
+          regions.appendChild(pill);
+        });
+
+        card.appendChild(header);
+        card.appendChild(description);
+        card.appendChild(categories);
+        card.appendChild(regions);
+        link.appendChild(card);
+        return link;
+      };
+
+      const getSelectedRegions = () => {
+        const active = regionInputs
+          .filter((input) => input.checked)
+          .map((input) => input.value);
+        if (active.includes("ALL")) {
+          return ["ALL"];
+        }
+        return active;
+      };
+
+      const filterCompanies = ({ includeSearch }) => {
+        const selectedCategory = categoryFilter.value;
+        const selectedRegions = getSelectedRegions();
+        const searchTerm = appSearch.value.trim().toLowerCase();
+        return companyList.filter((company) => {
+          const categoryMatch =
+            selectedCategory === "all" ||
+            company.categories.includes(selectedCategory);
+          const regionMatch =
+            selectedRegions.includes("ALL") ||
+            company.regions.includes("ALL") ||
+            company.regions.some((region) => selectedRegions.includes(region));
+          const searchMatch =
+            !includeSearch ||
+            !searchTerm ||
+            company.name.toLowerCase().includes(searchTerm);
+          return categoryMatch && regionMatch && searchMatch;
+        });
+      };
+
+      const normalizeFeatured = (ids) => {
+        const normalized = [null, null, null];
+        ids.forEach((id, index) => {
+          if (index < 3 && id) normalized[index] = id;
+        });
+        return normalized;
+      };
+
+      const loadFeatured = () => {
+        const stored = localStorage.getItem(FEATURED_KEY);
+        if (!stored) return [null, null, null];
+        try {
+          return normalizeFeatured(JSON.parse(stored));
+        } catch {
+          return [null, null, null];
+        }
+      };
+
+      const saveFeatured = (ids) => {
+        featuredIds = normalizeFeatured(ids);
+        localStorage.setItem(FEATURED_KEY, JSON.stringify(featuredIds));
+      };
+
+      const getCompanyName = (id) => {
+        const company = companyList.find((item) => item.id === id);
+        return company ? company.name : "";
+      };
+
+      const getAvailableCompanies = () => companyList;
+
+      const closeCombo = (slotIndex) => {
+        comboState[slotIndex].open = false;
+        comboState[slotIndex].activeIndex = -1;
+        const input = slotInputs[slotIndex];
+        const combo = input.closest(".admin__combobox");
+        input.setAttribute("aria-expanded", "false");
+        slotLists[slotIndex].classList.remove("is-open");
+        combo.classList.remove("is-open");
+      };
+
+      const openCombo = (slotIndex) => {
+        comboState[slotIndex].open = true;
+        const input = slotInputs[slotIndex];
+        const combo = input.closest(".admin__combobox");
+        input.setAttribute("aria-expanded", "true");
+        slotLists[slotIndex].classList.add("is-open");
+        combo.classList.add("is-open");
+      };
+
+      const renderCombo = (slotIndex) => {
+        const input = slotInputs[slotIndex];
+        const list = slotLists[slotIndex];
+        const state = comboState[slotIndex];
+        const combo = input.closest(".admin__combobox");
+        const selectedId = featuredIds[slotIndex];
+        if (!state.query && selectedId) {
+          input.value = getCompanyName(selectedId);
+          combo.classList.add("is-selected");
+        } else if (!state.query && !selectedId) {
+          input.value = "";
+          combo.classList.remove("is-selected");
+        }
+        const term = state.query.toLowerCase();
+        const options = getAvailableCompanies().filter((company) =>
+          company.name.toLowerCase().includes(term)
+        );
+        list.innerHTML = "";
+        const enabledIndexes = [];
+        options.forEach((company, index) => {
+          const isDisabled =
+            featuredIds.includes(company.id) && featuredIds[slotIndex] !== company.id;
+          const option = document.createElement("li");
+          option.className = "admin__combobox-option";
+          option.role = "option";
+          option.dataset.id = company.id;
+          option.dataset.slot = String(slotIndex);
+          option.dataset.index = String(index);
+          option.textContent = company.name;
+          if (isDisabled) {
+            option.classList.add("is-disabled");
+            option.setAttribute("aria-disabled", "true");
+            const helper = document.createElement("span");
+            helper.className = "admin__combobox-helper";
+            const slotNum = featuredIds.findIndex((id) => id === company.id);
+            helper.textContent = `Selected in Slot ${slotNum + 1}`;
+            option.appendChild(helper);
+          } else {
+            enabledIndexes.push(index);
+          }
+          if (index === state.activeIndex) {
+            option.classList.add("is-active");
+            input.setAttribute("aria-activedescendant", `option-${slotIndex}-${index}`);
+            option.id = `option-${slotIndex}-${index}`;
+          }
+          list.appendChild(option);
+        });
+        if (enabledIndexes.length && !enabledIndexes.includes(state.activeIndex)) {
+          state.activeIndex = enabledIndexes[0];
+        }
+        if (!options.length) {
+          const empty = document.createElement("li");
+          empty.className = "admin__combobox-empty";
+          empty.textContent = "No matches";
+          list.appendChild(empty);
+        }
+      };
+
+      const getFeaturedCompanies = () =>
+        featuredIds
+          .filter(Boolean)
+          .map((id) => companyList.find((company) => company.id === id))
+          .filter(Boolean);
+
+      const renderCards = () => {
+        featuredList.innerHTML = "";
+        allList.innerHTML = "";
+        const filteredFeatured = filterCompanies({ includeSearch: false });
+        const filteredAll = filterCompanies({ includeSearch: true });
+        const featured =
+          getFeaturedCompanies().length > 0
+            ? getFeaturedCompanies()
+            : filteredFeatured.slice(0, 3);
+        featured.forEach((company) =>
+          featuredList.appendChild(renderCard(company, true))
+        );
+        const visibleApps = filteredAll.slice(0, visibleCount);
+        visibleApps.forEach((company) => {
+          allList.appendChild(renderCard(company, false));
+        });
+        const hasSearch = appSearch.value.trim().length > 0;
+        const selectedRegions = getSelectedRegions();
+        const hasRegionFilter = !selectedRegions.includes("ALL");
+        const hasCategoryFilter = categoryFilter.value !== "all";
+        const isDefaultBrowse = !hasSearch && !hasRegionFilter && !hasCategoryFilter;
+        const hasResults = visibleApps.length > 0;
+        const isNoResults = !hasResults;
+        const canPaginate = visibleCount < filteredAll.length;
+
+        allList.style.display = hasResults ? "grid" : "none";
+        allEmpty.style.display = isNoResults ? "flex" : "none";
+
+        if (isDefaultBrowse && hasResults && canPaginate) {
+          loadMoreBtn.style.display = "inline-flex";
+          loadMoreBtn.disabled = false;
+          loadMoreBtn.textContent = "Load more";
+        } else {
+          loadMoreBtn.style.display = "none";
+        }
+        featuredSection.style.display = hasSearch ? "none" : "";
+        searchClear.style.display = hasSearch ? "inline-flex" : "none";
+      };
+
+      const renderAdminList = () => {
+        adminList.innerHTML = "";
+        companyList.forEach((company) => {
+          const row = document.createElement("div");
+          row.className = "admin__row";
+          row.innerHTML = `
+            <div>
+              <strong>${company.name}</strong>
+              <div class="admin__meta">${company.categories.join(", ")} | ${company.regions.join(
+            ", "
+          )}</div>
+            </div>
+            <div class="admin__row-actions">
+              <button class="btn btn--secondary" data-edit="${company.id}">Edit</button>
+              <button class="btn btn--secondary" data-delete="${company.id}">Delete</button>
+            </div>
+          `;
+          adminList.appendChild(row);
+        });
+      };
+
+      const openAdmin = () => {
+        adminModal.classList.add("admin-modal--open");
+        adminModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+      };
+
+      const closeAdmin = () => {
+        adminModal.classList.remove("admin-modal--open");
+        adminModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+      };
+
+      const adminToggle = document.getElementById("admin-toggle");
+      const adminModal = document.getElementById("admin-modal");
+      const adminOverlay = document.getElementById("admin-overlay");
+      const adminClose = document.getElementById("admin-close");
+      const adminForm = document.getElementById("admin-form");
+      const adminClear = document.getElementById("admin-clear");
+
+      const fields = {
+        id: document.getElementById("company-id"),
+        name: document.getElementById("company-name"),
+        logo: document.getElementById("company-logo"),
+        categories: document.getElementById("company-categories"),
+        regions: document.getElementById("company-regions"),
+        website: document.getElementById("company-website"),
+      };
+
+      const clearForm = () => {
+        fields.id.value = "";
+        fields.name.value = "";
+        fields.logo.value = "";
+        fields.categories.value = "";
+        fields.regions.value = "";
+        fields.website.value = "";
+      };
+
+      const upsertCompany = (company) => {
+        const index = companyList.findIndex((item) => item.id === company.id);
+        if (index === -1) {
+          companyList.push(company);
+        } else {
+          companyList[index] = company;
+        }
+        saveCompanies(companyList);
+        renderCards();
+        renderAdminList();
+        [0, 1, 2].forEach((slotIndex) => {
+          comboState[slotIndex].query = "";
+          renderCombo(slotIndex);
+        });
+      };
+
+      adminToggle.addEventListener("click", openAdmin);
+      adminClose.addEventListener("click", closeAdmin);
+      adminOverlay.addEventListener("click", closeAdmin);
+      adminClear.addEventListener("click", clearForm);
+      loadMoreBtn.addEventListener("click", () => {
+        visibleCount += itemsPerRow * moreRows;
+        renderCards();
+      });
+      categoryFilter.addEventListener("change", () => {
+        visibleCount = itemsPerRow * initialRows;
+        renderCards();
+      });
+      appSearch.addEventListener("input", () => {
+        visibleCount = itemsPerRow * initialRows;
+        renderCards();
+      });
+      searchClear.addEventListener("click", () => {
+        appSearch.value = "";
+        appSearch.focus();
+        visibleCount = itemsPerRow * initialRows;
+        renderCards();
+      });
+      const clearFiltersBtn = document.getElementById("clear-filters");
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener("click", () => {
+          appSearch.value = "";
+          categoryFilter.value = "all";
+          regionInputs.forEach((input) => {
+            input.checked = input.value === "ALL";
+          });
+          visibleCount = itemsPerRow * initialRows;
+          renderCards();
+        });
+      }
+      regionInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          if (input.value === "ALL" && input.checked) {
+            regionInputs.forEach((other) => {
+              if (other.value !== "ALL") other.checked = false;
+            });
+          } else if (input.value !== "ALL" && input.checked) {
+            regionInputs.find((other) => other.value === "ALL").checked = false;
+          }
+          if (
+            !regionInputs.some(
+              (other) => other.value !== "ALL" && other.checked
+            )
+          ) {
+            regionInputs.find((other) => other.value === "ALL").checked = true;
+          }
+          visibleCount = itemsPerRow * initialRows;
+          renderCards();
+        });
+      });
+
+      adminForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = fields.name.value.trim();
+        const logo = fields.logo.value.trim();
+        const categories = fields.categories.value
+          .split(",")
+          .map((value) => value.trim())
+          .filter(Boolean);
+        const regions = fields.regions.value
+          .split(",")
+          .map((value) => value.trim())
+          .filter(Boolean);
+        const website = fields.website.value.trim();
+        const existing = companyList.find((item) => item.id === fields.id.value);
+        const defaults = defaultCompanies.find((item) => item.id === fields.id.value);
+        const description =
+          existing?.description ||
+          defaults?.description ||
+          `${name} supports teams with connected workflows and reliable integrations.`;
+
+        const id =
+          fields.id.value ||
+          name
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/(^-|-$)/g, "");
+
+        upsertCompany({
+          id,
+          slug: slugify(name),
+          name,
+          logo,
+          categories,
+          regions,
+          website,
+          description,
+        });
+        clearForm();
+      });
+
+      adminList.addEventListener("click", (event) => {
+        const editId = event.target.getAttribute("data-edit");
+        const deleteId = event.target.getAttribute("data-delete");
+        if (editId) {
+          const company = companyList.find((item) => item.id === editId);
+          if (!company) return;
+          fields.id.value = company.id;
+          fields.name.value = company.name;
+          fields.logo.value = company.logo || "";
+          fields.categories.value = company.categories.join(", ");
+          fields.regions.value = company.regions.join(", ");
+          fields.website.value = company.website;
+          const cardInfo = document.getElementById("admin-card-info");
+          if (cardInfo) {
+            cardInfo.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+        if (deleteId) {
+          const index = companyList.findIndex((item) => item.id === deleteId);
+          if (index !== -1) {
+            companyList.splice(index, 1);
+            saveCompanies(companyList);
+            featuredIds = featuredIds.map((id) =>
+              id === deleteId ? null : id
+            );
+            saveFeatured(featuredIds);
+            renderCards();
+            renderAdminList();
+            [0, 1, 2].forEach((slotIndex) => {
+              renderCombo(slotIndex);
+            });
+          }
+        }
+      });
+
+      featuredClear.addEventListener("click", () => {
+        saveFeatured([null, null, null]);
+        renderCards();
+        [0, 1, 2].forEach((slotIndex) => {
+          comboState[slotIndex].query = "";
+          closeCombo(slotIndex);
+          renderCombo(slotIndex);
+        });
+      });
+
+      slotInputs.forEach((input, index) => {
+        input.addEventListener("focus", () => {
+          openCombo(index);
+          renderCombo(index);
+        });
+        input.addEventListener("input", () => {
+          comboState[index].query = input.value;
+          openCombo(index);
+          renderCombo(index);
+        });
+        input.addEventListener("keydown", (event) => {
+          const list = slotLists[index];
+          const options = Array.from(list.querySelectorAll(".admin__combobox-option"));
+          const enabledIndexes = options
+            .filter((option) => !option.classList.contains("is-disabled"))
+            .map((option) => Number(option.dataset.index));
+          if (!enabledIndexes.length) return;
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            const current = enabledIndexes.indexOf(comboState[index].activeIndex);
+            const next = current === -1 ? 0 : (current + 1) % enabledIndexes.length;
+            comboState[index].activeIndex = enabledIndexes[next];
+            renderCombo(index);
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            const current = enabledIndexes.indexOf(comboState[index].activeIndex);
+            const next =
+              current === -1
+                ? enabledIndexes.length - 1
+                : (current - 1 + enabledIndexes.length) % enabledIndexes.length;
+            comboState[index].activeIndex = enabledIndexes[next];
+            renderCombo(index);
+          } else if (event.key === "Enter") {
+            event.preventDefault();
+            const active = options[comboState[index].activeIndex];
+            if (active && !active.classList.contains("is-disabled")) {
+              const id = active.dataset.id;
+              featuredIds[index] = id;
+              saveFeatured(featuredIds);
+              comboState[index].query = "";
+              closeCombo(index);
+              [0, 1, 2].forEach((slotIndex) => {
+                renderCombo(slotIndex);
+              });
+              renderCards();
+            }
+          } else if (event.key === "Escape") {
+            closeCombo(index);
+          }
+        });
+        input.addEventListener("blur", () => {
+          setTimeout(() => closeCombo(index), 120);
+        });
+      });
+
+      slotLists.forEach((list, index) => {
+        list.addEventListener("mousedown", (event) => {
+          event.preventDefault();
+          const option = event.target.closest(".admin__combobox-option");
+          if (!option) return;
+          if (option.classList.contains("is-disabled")) return;
+          const id = option.dataset.id;
+          featuredIds[index] = id;
+          saveFeatured(featuredIds);
+          comboState[index].query = "";
+          closeCombo(index);
+          [0, 1, 2].forEach((slotIndex) => {
+            renderCombo(slotIndex);
+          });
+          renderCards();
+        });
+      });
+
+      slotClears.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          featuredIds[index] = null;
+          saveFeatured(featuredIds);
+          comboState[index].query = "";
+          [0, 1, 2].forEach((slotIndex) => {
+            renderCombo(slotIndex);
+          });
+          renderCards();
+        });
+      });
+
+      featuredIds = loadFeatured();
+      renderCards();
+      renderAdminList();
+      [0, 1, 2].forEach((slotIndex) => {
+        renderCombo(slotIndex);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company Detail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html">
+          <img
+            class="brand__logo"
+            src="https://www.figma.com/api/mcp/asset/032fedd3-cd98-4f44-b045-cc496fa71494"
+            alt="Hubstaff"
+          />
+          <span class="brand__suffix">/Marketplace</span>
+        </a>
+        <nav class="nav">
+          <div class="nav__left">
+            <button class="nav__link">
+              Product
+              <svg
+                class="nav__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+                />
+              </svg>
+            </button>
+            <button class="nav__link">
+              Solutions
+              <svg
+                class="nav__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+                />
+              </svg>
+            </button>
+            <button class="nav__link">
+              Resources
+              <svg
+                class="nav__chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="nav__right">
+            <div class="nav__cta">
+              <a class="text-link" href="page-2.html">Sidebar Page</a>
+              <a class="btn btn--primary" href="#">Free 14-day trial</a>
+              <a class="btn btn--secondary" href="#">Become a partner</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="detail-hero">
+        <a class="detail-back" href="index.html" aria-label="Back to marketplace">
+          <svg
+            viewBox="0 0 20 20"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M12.5 4.5L7 10l5.5 5.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+        <div class="detail-hero__info">
+          <div class="detail-hero__header">
+            <div class="detail-hero__logo" id="company-logo"></div>
+            <h1 id="company-name"></h1>
+          </div>
+          <p id="company-description"></p>
+        </div>
+        <div class="detail-hero__actions">
+          <a class="btn btn--primary" href="#">Connect</a>
+          <a class="btn btn--secondary" href="#" id="company-learn">Learn more</a>
+        </div>
+      </section>
+
+      <section class="detail-body">
+        <div class="detail-about">
+          <h2>About</h2>
+          <div class="detail-about__content" id="company-about"></div>
+          <a
+            class="btn btn--secondary detail-visit"
+            href="#"
+            id="company-website"
+          >Visit website</a>
+        </div>
+
+        <div class="detail-attributes">
+          <div class="detail-attribute">
+            <span class="detail-attribute__label">Integration</span>
+            <span class="pill pill--light pill-yesno">YES</span>
+          </div>
+          <div class="detail-attribute">
+            <span class="detail-attribute__label">Partner</span>
+            <span class="pill pill--light pill-yesno">YES</span>
+          </div>
+          <div class="detail-attribute">
+            <span class="detail-attribute__label">Regions</span>
+            <div class="pill-row" id="company-regions"></div>
+          </div>
+          <div class="detail-attribute">
+            <span class="detail-attribute__label">Categories</span>
+            <div class="pill-row" id="company-categories"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="detail-divider-line" aria-hidden="true"></div>
+
+      <section class="section" id="featured-section">
+        <h2>Featured apps</h2>
+        <div class="card-list" id="featured-list"></div>
+      </section>
+
+      <section class="cta">
+        <div>
+          <h2>Partner with Hubstaff</h2>
+          <p>
+            Join our Partner Program to unlock earnings and drive workforce
+            productivity
+          </p>
+        </div>
+        <a class="btn btn--secondary" href="#">Become a partner</a>
+      </section>
+    </main>
+    <script src="content/about/about-data.js"></script>
+    <script src="data.js"></script>
+    <script>
+      const STORAGE_KEY = "marketplaceCompanies";
+      const FEATURED_KEY = "marketplaceFeatured";
+      const defaultCompanies = window.DEFAULT_COMPANIES || [];
+
+      const slugify = (value) =>
+        value
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+
+      const DEFAULT_ABOUT_MD = `This integration helps teams connect communication, time tracking, and productivity workflows in one place. Whether you are distributed or co-located, it keeps everyone aligned and informed.
+
+By connecting Hubstaff with your tools, you can automate activity updates, streamline reporting, and surface insights where your team already works.
+
+### Core features
+- Real-time activity updates and notifications.
+- Streamlined project management insights.
+- Automated summaries and reporting.
+- Faster collaboration across teams.`;
+
+      const escapeHtml = (value) =>
+        value
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const renderInlineMarkdown = (value) => {
+        let output = escapeHtml(value);
+        output = output.replace(
+          /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener">$1</a>'
+        );
+        output = output.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        output = output.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
+        output = output.replace(/(^|[^_])_([^_]+)_(?!_)/g, "$1<em>$2</em>");
+        return output;
+      };
+
+      const renderMarkdown = (markdown) => {
+        const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+        const html = [];
+        let paragraph = [];
+        let inList = false;
+
+        const flushParagraph = () => {
+          if (!paragraph.length) return;
+          html.push(`<p>${renderInlineMarkdown(paragraph.join(" "))}</p>`);
+          paragraph = [];
+        };
+
+        const closeList = () => {
+          if (!inList) return;
+          html.push("</ul>");
+          inList = false;
+        };
+
+        lines.forEach((rawLine) => {
+          const line = rawLine.trim();
+          if (!line) {
+            flushParagraph();
+            closeList();
+            return;
+          }
+
+          if (line.startsWith("### ")) {
+            flushParagraph();
+            closeList();
+            html.push(`<h3>${renderInlineMarkdown(line.slice(4))}</h3>`);
+            return;
+          }
+
+          if (line.startsWith("## ")) {
+            flushParagraph();
+            closeList();
+            html.push(`<h2>${renderInlineMarkdown(line.slice(3))}</h2>`);
+            return;
+          }
+
+          if (line.startsWith("# ")) {
+            flushParagraph();
+            closeList();
+            html.push(`<h1>${renderInlineMarkdown(line.slice(2))}</h1>`);
+            return;
+          }
+
+          if (line.startsWith("- ") || line.startsWith("* ")) {
+            flushParagraph();
+            if (!inList) {
+              html.push("<ul>");
+              inList = true;
+            }
+            html.push(`<li>${renderInlineMarkdown(line.slice(2))}</li>`);
+            return;
+          }
+
+          paragraph.push(line);
+        });
+
+        flushParagraph();
+        closeList();
+        return html.join("");
+      };
+
+      const loadAboutMarkdown = async (companyId, companyName) => {
+        const container = document.getElementById("company-about");
+        if (!container) return;
+        const fallback = DEFAULT_ABOUT_MD.replaceAll("{name}", companyName || "");
+        const aboutData =
+          window.ABOUT_MARKDOWN && window.ABOUT_MARKDOWN[companyId];
+        if (window.location.protocol === "file:" && aboutData) {
+          container.innerHTML = renderMarkdown(aboutData);
+          return;
+        }
+        try {
+          const response = await fetch(`content/about/${companyId}.md`);
+          if (!response.ok) throw new Error("Missing markdown");
+          const markdown = await response.text();
+          container.innerHTML = renderMarkdown(markdown);
+        } catch (error) {
+          container.innerHTML = renderMarkdown(aboutData || fallback);
+        }
+      };
+
+      const mergeCompanies = (stored) => {
+        const defaultsById = new Map(
+          defaultCompanies.map((company) => [company.id, company])
+        );
+        const merged = stored.map((company) => {
+          const defaults = defaultsById.get(company.id) || {};
+          return {
+            ...defaults,
+            ...company,
+            slug: company.slug || defaults.slug || slugify(company.name || ""),
+            description:
+              company.description ||
+              defaults.description ||
+              `${company.name} supports teams with connected workflows and reliable integrations.`,
+          };
+        });
+        const storedIds = new Set(stored.map((company) => company.id));
+        defaultCompanies.forEach((company) => {
+          if (!storedIds.has(company.id)) merged.push(company);
+        });
+        return merged;
+      };
+
+      const loadCompanies = () => {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) return [...defaultCompanies];
+        try {
+          return mergeCompanies(JSON.parse(stored));
+        } catch {
+          return [...defaultCompanies];
+        }
+      };
+
+      const loadFeatured = () => {
+        const stored = localStorage.getItem(FEATURED_KEY);
+        if (!stored) return [];
+        try {
+          return JSON.parse(stored);
+        } catch {
+          return [];
+        }
+      };
+
+      const renderCard = (company, showBadge) => {
+        const link = document.createElement("a");
+        link.className = "card-link";
+        link.href = `company.html?slug=${company.slug || company.id}`;
+        link.setAttribute("aria-label", `${company.name} details`);
+        link.addEventListener("keydown", (event) => {
+          if (event.key === " ") {
+            event.preventDefault();
+            link.click();
+          }
+        });
+
+        const card = document.createElement("article");
+        card.className = "card" + (showBadge ? " card--badge" : "");
+
+        const header = document.createElement("div");
+        header.className = "card__header";
+
+        const img = document.createElement("div");
+        img.className = "card__img";
+        if (company.logo) {
+          img.style.backgroundImage = `url(${company.logo})`;
+          img.classList.add("card__img--logo");
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = company.name;
+
+        header.appendChild(img);
+        header.appendChild(title);
+
+        if (showBadge) {
+          const badge = document.createElement("img");
+          badge.className = "card__badge";
+          badge.src =
+            "https://www.figma.com/api/mcp/asset/aeec2aef-78bb-4d3f-8299-0fb3741c1d25";
+          badge.alt = "";
+          header.appendChild(badge);
+        }
+
+        const description = document.createElement("p");
+        description.textContent = company.description || "";
+
+        const categories = document.createElement("div");
+        categories.className = "pill-row";
+        company.categories.forEach((category) => {
+          const pill = document.createElement("span");
+          pill.className = "pill pill--dark";
+          pill.textContent = category;
+          categories.appendChild(pill);
+        });
+
+        const regions = document.createElement("div");
+        regions.className = "pill-row";
+        company.regions.forEach((region) => {
+          const pill = document.createElement("span");
+          pill.className = "pill pill--light";
+          pill.textContent = region;
+          regions.appendChild(pill);
+        });
+
+        card.appendChild(header);
+        card.appendChild(description);
+        card.appendChild(categories);
+        card.appendChild(regions);
+        link.appendChild(card);
+        return link;
+      };
+
+      const companies = loadCompanies();
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+      const company = companies.find(
+        (item) => item.slug === slug || item.id === slug
+      );
+
+      if (company) {
+        document.title = `${company.name} | Hubstaff Marketplace`;
+        document.getElementById("company-name").textContent = company.name;
+        document.getElementById("company-description").textContent =
+          company.description || "";
+        loadAboutMarkdown(company.id, company.name);
+        const logo = document.getElementById("company-logo");
+        if (company.logo) {
+          logo.style.backgroundImage = `url(${company.logo})`;
+          logo.classList.add("card__img--logo");
+        }
+        const website = document.getElementById("company-website");
+        website.href = company.website;
+        const learn = document.getElementById("company-learn");
+        learn.href = company.website;
+        const regions = document.getElementById("company-regions");
+        regions.innerHTML = "";
+        company.regions.forEach((region) => {
+          const pill = document.createElement("span");
+          pill.className = "pill pill--light";
+          pill.textContent = region;
+          regions.appendChild(pill);
+        });
+        const categories = document.getElementById("company-categories");
+        categories.innerHTML = "";
+        company.categories.forEach((category) => {
+          const pill = document.createElement("span");
+          pill.className = "pill pill--dark";
+          pill.textContent = category;
+          categories.appendChild(pill);
+        });
+      }
+
+      const featuredList = document.getElementById("featured-list");
+      const featuredIds = loadFeatured();
+      const featuredCompanies = featuredIds
+        .map((id) => companies.find((item) => item.id === id))
+        .filter(Boolean);
+      featuredCompanies.forEach((item) => {
+        featuredList.appendChild(renderCard(item, true));
+      });
+    </script>
+  </body>
+</html>
