@@ -1,0 +1,104 @@
+:root {
+  --card-border: #d1d5db;
+  --card-text: #1f2937;
+  --card-muted: #4b5563;
+  --card-logo: #9ca3af;
+  --card-radius: 12px;
+}
+
+.market-card__link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.market-card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+}
+
+.market-card--featured {
+  background: linear-gradient(312deg, #d5ecff 26.3%, #ffffff 49.43%);
+}
+
+.market-card--default {
+  background: #fff;
+}
+
+.market-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.market-card__logo {
+  width: 44px;
+  height: 44px;
+  background: var(--card-logo);
+  border-radius: 2px;
+  flex: 0 0 44px;
+}
+
+.market-card__logo--image {
+  object-fit: cover;
+}
+
+.market-card__title {
+  margin: 0;
+  font-family: "Proxima Nova", "Lato", sans-serif;
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 700;
+  color: var(--card-text);
+}
+
+.market-card__description {
+  margin: 0;
+  font-family: "Lato", sans-serif;
+  font-size: 18px;
+  line-height: 32px;
+  color: var(--card-muted);
+}
+
+.market-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.market-list__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.market-list__title {
+  margin: 0;
+  font-family: "Proxima Nova", "Lato", sans-serif;
+  font-size: 30px;
+  line-height: 40px;
+  color: #253053;
+}
+
+.market-list__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 980px) {
+  .market-list__grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .market-list__grid {
+    grid-template-columns: 1fr;
+  }
+}

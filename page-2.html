@@ -143,154 +143,19 @@
 
       <section class="apps-layout">
         <aside class="apps-sidebar">
-          <h3>Categories</h3>
-          <div class="apps-sidebar__list">
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="all" checked />
-              <span>All categories</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Project Management" />
-              <span>Project Management</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Communication & Collaboration" />
-              <span>Communication & Collaboration</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Task Automation / Workflow Tools" />
-              <span>Task Automation / Workflow Tools</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="HRIS" />
-              <span>HRIS</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Global Payment Tools" />
-              <span>Global Payment Tools</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="ATS" />
-              <span>ATS</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Hire with Near / EOR" />
-              <span>Hire with Near / EOR</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Payroll" />
-              <span>Payroll</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Cloud Storage" />
-              <span>Cloud Storage</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Identity & Device Management" />
-              <span>Identity & Device Management</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Productivity Suite" />
-              <span>Productivity Suite</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Invoicing & Accounting" />
-              <span>Invoicing & Accounting</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Expense Management" />
-              <span>Expense Management</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Password Managers" />
-              <span>Password Managers</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Device Management (MDM)" />
-              <span>Device Management (MDM)</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Employee Scheduling" />
-              <span>Employee Scheduling</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Shift / Roster Apps" />
-              <span>Shift / Roster Apps</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Helpdesk / Ticketing" />
-              <span>Helpdesk / Ticketing</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Contractor Marketplaces" />
-              <span>Contractor Marketplaces</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Background Checks" />
-              <span>Background Checks</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" name="category-filter" value="Performance Management" />
-              <span>Performance Management</span>
-            </label>
-          </div>
-          <h3>Regions</h3>
-          <div class="apps-sidebar__list filter__checkboxes">
-            <label class="checkbox">
-              <input type="checkbox" value="ALL" checked />
-              <span>All</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" value="EMEA" />
-              <span>EMEA</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" value="APAC" />
-              <span>APAC</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" value="NAM" />
-              <span>NAM</span>
-            </label>
-            <label class="checkbox">
-              <input type="checkbox" value="LATAM" />
-              <span>LATAM</span>
-            </label>
-          </div>
+          <nav class="apps-sidebar__nav" aria-label="App categories">
+            <h3>Categories</h3>
+            <ul class="apps-sidebar__list apps-sidebar__list--nav" id="category-nav-list"></ul>
+          </nav>
         </aside>
         <div class="apps-grid">
-          <h2>All apps</h2>
-          <div class="card-grid" id="all-list"></div>
-          <div class="empty-state" id="all-empty" hidden>
+          <div id="all-list" class="apps-sections"></div>
+          <div class="empty-state apps-search-empty" id="search-empty" hidden>
             <div class="empty-state__inner">
-              <svg
-                class="empty-state__icon"
-                viewBox="0 0 120 120"
-                role="img"
-                aria-hidden="true"
-              >
-                <rect x="12" y="18" width="96" height="84" rx="12" fill="#f3f4f6" />
-                <rect x="24" y="32" width="72" height="10" rx="5" fill="#e5e7eb" />
-                <rect x="24" y="50" width="48" height="10" rx="5" fill="#e5e7eb" />
-                <circle cx="78" cy="72" r="16" fill="#e5e7eb" />
-                <line
-                  x1="88"
-                  y1="82"
-                  x2="104"
-                  y2="98"
-                  stroke="#cbd5f5"
-                  stroke-width="6"
-                  stroke-linecap="round"
-                />
-              </svg>
               <h3>No apps found</h3>
-              <p>Try adjusting your search or filters.</p>
-              <button class="btn btn--secondary" type="button" id="clear-filters">
-                Clear filters
-              </button>
+              <p>Try another app name.</p>
             </div>
           </div>
-          <button class="load-more" id="load-more">Load more</button>
         </div>
       </section>
 
@@ -520,21 +385,17 @@
       };
 
       const companyList = loadCompanies();
+      const UNCATEGORIZED_LABEL = "Uncategorized";
       let featuredIds = [];
+      const featuredSection = document.getElementById("featured-section");
       const featuredList = document.getElementById("featured-list");
       const allList = document.getElementById("all-list");
-      const allEmpty = document.getElementById("all-empty");
+      const searchEmpty = document.getElementById("search-empty");
+      const categoryNavList = document.getElementById("category-nav-list");
       const adminList = document.getElementById("admin-list");
-      const loadMoreBtn = document.getElementById("load-more");
-      const categoryFilterSelect = document.getElementById("category-filter");
-      const categoryInputs = Array.from(
-        document.querySelectorAll('input[name="category-filter"]')
-      );
-      const featuredSection = document.getElementById("featured-section");
       const appSearch = document.getElementById("app-search");
       const searchClear = document.querySelector(".search__clear");
       const featuredClear = document.getElementById("featured-clear");
-      const featuredSlots = document.getElementById("featured-slots");
       const slotInputs = Array.from(
         document.querySelectorAll("[data-slot-input]")
       );
@@ -549,57 +410,10 @@
         query: "",
         activeIndex: -1,
       }));
-      const regionInputs = Array.from(
-        document.querySelectorAll(".filter__checkboxes input")
-      );
-      const itemsPerRow = 3;
-      const initialRows = 4;
-      const moreRows = 2;
-      let visibleCount = itemsPerRow * initialRows;
+      let categorySections = [];
+      let isScrollTicking = false;
 
       const renderCard = window.renderMarketplaceCard;
-
-      const getSelectedRegions = () => {
-        const active = regionInputs
-          .filter((input) => input.checked)
-          .map((input) => input.value);
-        if (active.includes("ALL")) {
-          return ["ALL"];
-        }
-        return active;
-      };
-
-      const getSelectedCategories = () => {
-        if (categoryFilterSelect) {
-          return [categoryFilterSelect.value];
-        }
-        const checked = categoryInputs
-          .filter((input) => input.checked)
-          .map((input) => input.value);
-        return checked.length ? checked : ["all"];
-      };
-
-      const filterCompanies = ({ includeSearch }) => {
-        const selectedCategories = getSelectedCategories();
-        const selectedRegions = getSelectedRegions();
-        const searchTerm = appSearch.value.trim().toLowerCase();
-        return companyList.filter((company) => {
-          const categoryMatch =
-            selectedCategories.includes("all") ||
-            selectedCategories.every((category) =>
-              company.categories.includes(category)
-            );
-          const regionMatch =
-            selectedRegions.includes("ALL") ||
-            company.regions.includes("ALL") ||
-            company.regions.some((region) => selectedRegions.includes(region));
-          const searchMatch =
-            !includeSearch ||
-            !searchTerm ||
-            company.name.toLowerCase().includes(searchTerm);
-          return categoryMatch && regionMatch && searchMatch;
-        });
-      };
 
       const normalizeFeatured = (ids) => {
         const normalized = [null, null, null];
@@ -714,42 +528,163 @@
           .map((id) => companyList.find((company) => company.id === id))
           .filter(Boolean);
 
+      const normalizeCategory = (category) => {
+        const value = String(category || "").trim();
+        return value || UNCATEGORIZED_LABEL;
+      };
+
+      const getCategoryGroups = (searchTerm = "") => {
+        const normalizedSearch = searchTerm.trim().toLowerCase();
+        const grouped = new Map();
+        companyList.forEach((company) => {
+          const matchesSearch =
+            !normalizedSearch ||
+            company.name.toLowerCase().includes(normalizedSearch);
+          if (!matchesSearch) return;
+
+          const sourceCategories =
+            Array.isArray(company.categories) && company.categories.length > 0
+              ? company.categories
+              : [UNCATEGORIZED_LABEL];
+          const categories = Array.from(
+            new Set(sourceCategories.map((category) => normalizeCategory(category)))
+          );
+          categories.forEach((category) => {
+            if (!grouped.has(category)) grouped.set(category, []);
+            grouped.get(category).push(company);
+          });
+        });
+
+        return Array.from(grouped.entries())
+          .map(([category, companies]) => ({
+            category,
+            id: `category-${slugify(category) || "uncategorized"}`,
+            companies: [...companies].sort((a, b) => a.name.localeCompare(b.name)),
+          }))
+          .filter((group) => group.companies.length > 0)
+          .sort((a, b) => a.category.localeCompare(b.category));
+      };
+
+      const getHeaderOffset = () => {
+        const siteHeader = document.querySelector(".site-header");
+        return (siteHeader ? siteHeader.offsetHeight : 0) + 24;
+      };
+
+      const updateAnchorOffset = () => {
+        document.documentElement.style.setProperty(
+          "--apps-anchor-offset",
+          `${getHeaderOffset() + 12}px`
+        );
+      };
+
+      const setActiveCategory = (activeId) => {
+        const links = Array.from(
+          categoryNavList.querySelectorAll(".apps-sidebar__link")
+        );
+        links.forEach((link) => {
+          const isActive = link.dataset.categoryId === activeId;
+          link.classList.toggle("is-active", isActive);
+          link.setAttribute("aria-current", isActive ? "true" : "false");
+        });
+      };
+
+      const scrollToCategory = (categoryId, smooth = true) => {
+        const section = document.getElementById(categoryId);
+        if (!section) return;
+        const top = section.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
+        window.scrollTo({
+          top,
+          behavior: smooth ? "smooth" : "auto",
+        });
+        window.history.replaceState(null, "", `#${categoryId}`);
+      };
+
+      const updateActiveCategoryByScroll = () => {
+        if (!categorySections.length) return;
+        const offset = getHeaderOffset() + 12;
+        let activeSection = categorySections[0];
+        categorySections.forEach((section) => {
+          if (section.getBoundingClientRect().top <= offset) {
+            activeSection = section;
+          }
+        });
+        setActiveCategory(activeSection.id);
+      };
+
+      const renderCategoryNav = (groups) => {
+        categoryNavList.innerHTML = "";
+        groups.forEach((group, index) => {
+          const item = document.createElement("li");
+          item.className = "apps-sidebar__item";
+          const link = document.createElement("a");
+          link.className = "apps-sidebar__link";
+          link.href = `#${group.id}`;
+          link.dataset.categoryId = group.id;
+          link.textContent = group.category;
+          link.setAttribute("aria-current", index === 0 ? "true" : "false");
+          if (index === 0) link.classList.add("is-active");
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            scrollToCategory(group.id, true);
+          });
+          item.appendChild(link);
+          categoryNavList.appendChild(item);
+        });
+      };
+
+      const renderAllAppsByCategory = (groups) => {
+        allList.innerHTML = "";
+        groups.forEach((group) => {
+          const section = document.createElement("section");
+          section.className = "apps-category-section";
+          section.id = group.id;
+          section.setAttribute("aria-labelledby", `${group.id}-title`);
+
+          const heading = document.createElement("h2");
+          heading.id = `${group.id}-title`;
+          heading.textContent = group.category;
+
+          const grid = document.createElement("div");
+          grid.className = "card-grid apps-category-grid";
+          group.companies.forEach((company) => {
+            grid.appendChild(renderCard(company, false));
+          });
+
+          section.appendChild(heading);
+          section.appendChild(grid);
+          allList.appendChild(section);
+        });
+
+        categorySections = Array.from(
+          allList.querySelectorAll(".apps-category-section")
+        );
+      };
+
       const renderCards = () => {
         featuredList.innerHTML = "";
-        allList.innerHTML = "";
-        const filteredFeatured = filterCompanies({ includeSearch: false });
-        const filteredAll = filterCompanies({ includeSearch: true });
+        const searchTerm = appSearch.value.trim().toLowerCase();
+        const hasSearch = searchTerm.length > 0;
         const featured =
           getFeaturedCompanies().length > 0
             ? getFeaturedCompanies()
-            : filteredFeatured.slice(0, 3);
+            : companyList.slice(0, 3);
         featured.forEach((company) =>
           featuredList.appendChild(renderCard(company, true))
         );
-        const visibleApps = filteredAll.slice(0, visibleCount);
-        visibleApps.forEach((company) => {
-          allList.appendChild(renderCard(company, false));
-        });
-        const hasSearch = appSearch.value.trim().length > 0;
-        const selectedCategories = getSelectedCategories();
-        const selectedRegions = getSelectedRegions();
-        const hasRegionFilter = !selectedRegions.includes("ALL");
-        const hasCategoryFilter = !selectedCategories.includes("all");
-        const isDefaultBrowse = !hasSearch && !hasRegionFilter && !hasCategoryFilter;
-        const hasResults = visibleApps.length > 0;
-        const isNoResults = !hasResults;
-        const canPaginate = visibleCount < filteredAll.length;
-
-        allList.style.display = hasResults ? "grid" : "none";
-        allEmpty.style.display = isNoResults ? "flex" : "none";
-
-        if (isDefaultBrowse && hasResults && canPaginate) {
-          loadMoreBtn.style.display = "inline-flex";
-          loadMoreBtn.disabled = false;
-          loadMoreBtn.textContent = "Load more";
-        } else {
-          loadMoreBtn.style.display = "none";
+        const groups = getCategoryGroups(searchTerm);
+        renderCategoryNav(groups);
+        renderAllAppsByCategory(groups);
+        updateAnchorOffset();
+        if (window.location.hash) {
+          const hashId = window.location.hash.slice(1);
+          const hasSection = groups.some((group) => group.id === hashId);
+          if (hasSection) {
+            scrollToCategory(hashId, false);
+          }
         }
+        updateActiveCategoryByScroll();
+        allList.hidden = groups.length === 0;
+        searchEmpty.hidden = groups.length !== 0;
         featuredSection.style.display = hasSearch ? "none" : "";
         searchClear.style.display = hasSearch ? "inline-flex" : "none";
       };
@@ -832,87 +767,31 @@
       adminClose.addEventListener("click", closeAdmin);
       adminOverlay.addEventListener("click", closeAdmin);
       adminClear.addEventListener("click", clearForm);
-      loadMoreBtn.addEventListener("click", () => {
-        visibleCount += itemsPerRow * moreRows;
+      appSearch.addEventListener("input", () => {
         renderCards();
       });
-      if (categoryFilterSelect) {
-        categoryFilterSelect.addEventListener("change", () => {
-          visibleCount = itemsPerRow * initialRows;
-          renderCards();
-        });
-      }
-      if (categoryInputs.length) {
-        categoryInputs.forEach((input) => {
-          input.addEventListener("change", () => {
-            if (input.value === "all" && input.checked) {
-              categoryInputs.forEach((other) => {
-                if (other.value !== "all") other.checked = false;
-              });
-            } else if (input.value !== "all" && input.checked) {
-              const allInput = categoryInputs.find(
-                (item) => item.value === "all"
-              );
-              if (allInput) allInput.checked = false;
-            }
-            if (!categoryInputs.some((item) => item.value !== "all" && item.checked)) {
-              const allInput = categoryInputs.find(
-                (item) => item.value === "all"
-              );
-              if (allInput) allInput.checked = true;
-            }
-            visibleCount = itemsPerRow * initialRows;
-            renderCards();
-          });
-        });
-      }
-      appSearch.addEventListener("input", () => {
-        visibleCount = itemsPerRow * initialRows;
-        renderCards();
+      appSearch.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        if (!categorySections.length) return;
+        scrollToCategory(categorySections[0].id, true);
       });
       searchClear.addEventListener("click", () => {
         appSearch.value = "";
         appSearch.focus();
-        visibleCount = itemsPerRow * initialRows;
         renderCards();
       });
-      const clearFiltersBtn = document.getElementById("clear-filters");
-      if (clearFiltersBtn) {
-        clearFiltersBtn.addEventListener("click", () => {
-          appSearch.value = "";
-          if (categoryFilterSelect) {
-            categoryFilterSelect.value = "all";
-          } else if (categoryInputs.length) {
-            categoryInputs.forEach((input) => {
-              input.checked = input.value === "all";
-            });
-          }
-          regionInputs.forEach((input) => {
-            input.checked = input.value === "ALL";
-          });
-          visibleCount = itemsPerRow * initialRows;
-          renderCards();
+      window.addEventListener("scroll", () => {
+        if (isScrollTicking) return;
+        isScrollTicking = true;
+        requestAnimationFrame(() => {
+          updateActiveCategoryByScroll();
+          isScrollTicking = false;
         });
-      }
-      regionInputs.forEach((input) => {
-        input.addEventListener("change", () => {
-          if (input.value === "ALL" && input.checked) {
-            regionInputs.forEach((other) => {
-              if (other.value !== "ALL") other.checked = false;
-            });
-          } else if (input.value !== "ALL" && input.checked) {
-            regionInputs.find((other) => other.value === "ALL").checked = false;
-          }
-          if (
-            !regionInputs.some(
-              (other) => other.value !== "ALL" && other.checked
-            )
-          ) {
-            regionInputs.find((other) => other.value === "ALL").checked = true;
-          }
-          visibleCount = itemsPerRow * initialRows;
-          renderCards();
-        });
+      });
+      window.addEventListener("resize", () => {
+        updateAnchorOffset();
+        updateActiveCategoryByScroll();
       });
 
       adminForm.addEventListener("submit", (event) => {

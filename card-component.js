@@ -12,7 +12,8 @@
     });
 
     const card = document.createElement("article");
-    card.className = "card" + (showBadge ? " card--badge" : "");
+    card.className =
+      "card " + (showBadge ? "card--featured" : "card--default");
 
     const header = document.createElement("div");
     header.className = "card__header";
@@ -30,15 +31,6 @@
     header.appendChild(img);
     header.appendChild(title);
 
-    if (showBadge) {
-      const badge = document.createElement("img");
-      badge.className = "card__badge";
-      badge.src =
-        "https://www.figma.com/api/mcp/asset/aeec2aef-78bb-4d3f-8299-0fb3741c1d25";
-      badge.alt = "";
-      header.appendChild(badge);
-    }
-
     const description = document.createElement("p");
     description.textContent = company.description || "";
 
@@ -51,19 +43,9 @@
       categories.appendChild(pill);
     });
 
-    const regions = document.createElement("div");
-    regions.className = "pill-row";
-    company.regions.forEach((region) => {
-      const pill = document.createElement("span");
-      pill.className = "pill pill--light";
-      pill.textContent = region;
-      regions.appendChild(pill);
-    });
-
     card.appendChild(header);
     card.appendChild(description);
     card.appendChild(categories);
-    card.appendChild(regions);
     link.appendChild(card);
     return link;
   };

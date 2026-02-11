@@ -506,33 +506,14 @@
 
       const renderCard = window.renderMarketplaceCard;
 
-      const getSelectedRegions = () => {
-        const active = regionInputs
-          .filter((input) => input.checked)
-          .map((input) => input.value);
-        if (active.includes("ALL")) {
-          return ["ALL"];
-        }
-        return active;
-      };
-
       const filterCompanies = ({ includeSearch }) => {
-        const selectedCategory = categoryFilter.value;
-        const selectedRegions = getSelectedRegions();
         const searchTerm = appSearch.value.trim().toLowerCase();
         return companyList.filter((company) => {
-          const categoryMatch =
-            selectedCategory === "all" ||
-            company.categories.includes(selectedCategory);
-          const regionMatch =
-            selectedRegions.includes("ALL") ||
-            company.regions.includes("ALL") ||
-            company.regions.some((region) => selectedRegions.includes(region));
           const searchMatch =
             !includeSearch ||
             !searchTerm ||
             company.name.toLowerCase().includes(searchTerm);
-          return categoryMatch && regionMatch && searchMatch;
+          return searchMatch;
         });
       };
 
@@ -666,10 +647,7 @@
           allList.appendChild(renderCard(company, false));
         });
         const hasSearch = appSearch.value.trim().length > 0;
-        const selectedRegions = getSelectedRegions();
-        const hasRegionFilter = !selectedRegions.includes("ALL");
-        const hasCategoryFilter = categoryFilter.value !== "all";
-        const isDefaultBrowse = !hasSearch && !hasRegionFilter && !hasCategoryFilter;
+        const isDefaultBrowse = !hasSearch;
         const hasResults = visibleApps.length > 0;
         const isNoResults = !hasResults;
         const canPaginate = visibleCount < filteredAll.length;
