@@ -464,6 +464,8 @@
       src="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0"
       defer
     ></script>
+    <script src="card-component.js"></script>
+    <script src="hero-sparks.js"></script>
     <script src="data.js"></script>
     <script>
       const STORAGE_KEY = "marketplaceCompanies";
@@ -555,74 +557,7 @@
       const moreRows = 2;
       let visibleCount = itemsPerRow * initialRows;
 
-      const renderCard = (company, showBadge) => {
-        const link = document.createElement("a");
-        link.className = "card-link";
-        link.href = `company.html?slug=${company.slug || company.id}`;
-        link.setAttribute("aria-label", `${company.name} details`);
-        link.addEventListener("keydown", (event) => {
-          if (event.key === " ") {
-            event.preventDefault();
-            link.click();
-          }
-        });
-
-        const card = document.createElement("article");
-        card.className = "card" + (showBadge ? " card--badge" : "");
-
-        const header = document.createElement("div");
-        header.className = "card__header";
-
-        const img = document.createElement("div");
-        img.className = "card__img";
-        if (company.logo) {
-          img.style.backgroundImage = `url(${company.logo})`;
-          img.classList.add("card__img--logo");
-        }
-
-        const title = document.createElement("h3");
-        title.textContent = company.name;
-
-        header.appendChild(img);
-        header.appendChild(title);
-
-        if (showBadge) {
-          const badge = document.createElement("img");
-          badge.className = "card__badge";
-          badge.src =
-            "https://www.figma.com/api/mcp/asset/aeec2aef-78bb-4d3f-8299-0fb3741c1d25";
-          badge.alt = "";
-          header.appendChild(badge);
-        }
-
-        const description = document.createElement("p");
-        description.textContent = company.description || "";
-
-        const categories = document.createElement("div");
-        categories.className = "pill-row";
-        company.categories.forEach((category) => {
-          const pill = document.createElement("span");
-          pill.className = "pill pill--dark";
-          pill.textContent = category;
-          categories.appendChild(pill);
-        });
-
-        const regions = document.createElement("div");
-        regions.className = "pill-row";
-        company.regions.forEach((region) => {
-          const pill = document.createElement("span");
-          pill.className = "pill pill--light";
-          pill.textContent = region;
-          regions.appendChild(pill);
-        });
-
-        card.appendChild(header);
-        card.appendChild(description);
-        card.appendChild(categories);
-        card.appendChild(regions);
-        link.appendChild(card);
-        return link;
-      };
+      const renderCard = window.renderMarketplaceCard;
 
       const getSelectedRegions = () => {
         const active = regionInputs
@@ -634,22 +569,26 @@
         return active;
       };
 
-      const getSelectedCategory = () => {
+      const getSelectedCategories = () => {
         if (categoryFilterSelect) {
-          return categoryFilterSelect.value;
+          return [categoryFilterSelect.value];
         }
-        const checked = categoryInputs.find((input) => input.checked);
-        return checked ? checked.value : "all";
+        const checked = categoryInputs
+          .filter((input) => input.checked)
+          .map((input) => input.value);
+        return checked.length ? checked : ["all"];
       };
 
       const filterCompanies = ({ includeSearch }) => {
-        const selectedCategory = getSelectedCategory();
+        const selectedCategories = getSelectedCategories();
         const selectedRegions = getSelectedRegions();
         const searchTerm = appSearch.value.trim().toLowerCase();
         return companyList.filter((company) => {
           const categoryMatch =
-            selectedCategory === "all" ||
-            company.categories.includes(selectedCategory);
+            selectedCategories.includes("all") ||
+            selectedCategories.every((category) =>
+              company.categories.includes(category)
+            );
           const regionMatch =
             selectedRegions.includes("ALL") ||
             company.regions.includes("ALL") ||
@@ -792,10 +731,10 @@
           allList.appendChild(renderCard(company, false));
         });
         const hasSearch = appSearch.value.trim().length > 0;
-        const selectedCategory = getSelectedCategory();
+        const selectedCategories = getSelectedCategories();
         const selectedRegions = getSelectedRegions();
         const hasRegionFilter = !selectedRegions.includes("ALL");
-        const hasCategoryFilter = selectedCategory !== "all";
+        const hasCategoryFilter = !selectedCategories.includes("all");
         const isDefaultBrowse = !hasSearch && !hasRegionFilter && !hasCategoryFilter;
         const hasResults = visibleApps.length > 0;
         const isNoResults = !hasResults;

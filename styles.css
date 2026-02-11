@@ -199,11 +199,17 @@ a {
 }
 
 .hero {
-  background: var(--hero-bg);
+  background-color: #294dff;
+  background-image: url("./assets/hero-background.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   border-radius: var(--radius-xl);
   padding: 50px 0;
   text-align: center;
   color: var(--white);
+  overflow: hidden;
+  position: relative;
 }
 
 .hero__content {
@@ -213,7 +219,49 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 32px;
+  position: relative;
+  z-index: 1;
 }
+
+.hero-spark-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-spark {
+  --spark-size: 3px;
+  --spark-drift-x: 0px;
+  --spark-drift-y: -14px;
+  --spark-duration: 560ms;
+  position: absolute;
+  width: var(--spark-size);
+  height: var(--spark-size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+  transform: translate(-50%, -50%);
+  animation: hero-spark-fade var(--spark-duration) ease-out forwards;
+}
+
+@keyframes hero-spark-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--spark-drift-x)),
+      calc(-50% + var(--spark-drift-y))
+    ) scale(0.3);
+  }
+}
+
 
 .hero h1 {
   font-size: 50px;
@@ -304,8 +352,8 @@ a {
 }
 
 .card {
-  border: 1px solid var(--grey-400);
-  border-radius: var(--radius-xl);
+  border: 1px solid #c2c2c2;
+  border-radius: 12px;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -345,7 +393,7 @@ a {
   width: 44px;
   height: 44px;
   background: var(--grey-400);
-  border-radius: 2px;
+  border-radius: 99px;
 }
 
 .card__img--logo {
@@ -356,18 +404,35 @@ a {
 
 .card h3 {
   margin: 0;
-  font-size: 30px;
+  font-size: 36px;
   line-height: 40px;
-  font-weight: 600;
-  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-family: "Proxima Nova", "Lato", sans-serif;
+  color: #253053;
 }
 
 .card p {
   margin: 0;
-  color: var(--grey-500);
+  color: #6b7280;
+  font-size: 18px;
+  line-height: 32px;
+  font-family: "Lato", sans-serif;
+}
+
+.card .pill {
+  font-family: "Lato", sans-serif;
   font-size: 16px;
-  line-height: 24px;
-  font-family: "Roboto", sans-serif;
+  line-height: 28px;
+}
+
+.card .pill--dark {
+  background: #294dff;
+  color: var(--white);
+}
+
+.card .pill--light {
+  background: #f4f4f4;
+  color: #253053;
 }
 
 .card__badge {
@@ -689,6 +754,10 @@ a {
   display: flex;
   gap: 40px;
   align-items: flex-start;
+}
+
+.detail-attributes {
+  margin-left: auto;
 }
 
 .detail-about h2 {
