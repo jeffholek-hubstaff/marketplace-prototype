@@ -1,8 +1,25 @@
 (() => {
+  const createCompanyPayload = (company) => {
+    const payload = {
+      id: company.id || "",
+      slug: company.slug || company.id || "",
+      name: company.name || "",
+      logo: company.logo || "",
+      description: company.description || "",
+      website: company.website || "",
+      categories: Array.isArray(company.categories) ? company.categories : [],
+      regions: Array.isArray(company.regions) ? company.regions : [],
+    };
+
+    return encodeURIComponent(JSON.stringify(payload));
+  };
+
   const renderMarketplaceCard = (company, showBadge) => {
     const link = document.createElement("a");
     link.className = "card-link";
-    link.href = `company.html?slug=${company.slug || company.id}`;
+    link.href = `company.html?slug=${company.slug || company.id}&company=${createCompanyPayload(
+      company
+    )}`;
     link.setAttribute("aria-label", `${company.name} details`);
     link.addEventListener("keydown", (event) => {
       if (event.key === " ") {
@@ -20,9 +37,11 @@
 
     const img = document.createElement("div");
     img.className = "card__img";
-    if (company.logo) {
-      img.style.backgroundImage = `url(${company.logo})`;
-      img.classList.add("card__img--logo");
+    if (typeof window.createMarketplaceCompanyIcon === "function") {
+      const iconKey = company.id || company.slug || company.name;
+      img.appendChild(window.createMarketplaceCompanyIcon(iconKey));
+    } else {
+      img.classList.add("card__img--fallback");
     }
 
     const title = document.createElement("h3");
