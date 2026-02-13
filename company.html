@@ -79,7 +79,6 @@
           </div>
           <div class="nav__right">
             <div class="nav__cta">
-              <a class="text-link" href="page-2.html">Sidebar Page</a>
               <a class="btn btn--primary" href="#">Free 14-day trial</a>
               <a class="btn btn--secondary" href="#">Become a partner</a>
             </div>
@@ -90,25 +89,25 @@
 
     <main class="page">
       <section class="detail-hero">
-        <a class="detail-back" href="index.html" aria-label="Back to marketplace">
-          <svg
-            viewBox="0 0 20 20"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M12.5 4.5L7 10l5.5 5.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </a>
         <div class="detail-hero__info">
           <div class="detail-hero__header">
-            <div class="detail-hero__logo" id="company-logo"></div>
+            <a class="detail-back" href="index.html" aria-label="Back to marketplace">
+              <svg
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.5 4.5L7 10l5.5 5.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <div class="detail-hero__logo card__img" id="company-logo"></div>
             <h1 id="company-name"></h1>
           </div>
           <p id="company-description"></p>
@@ -119,35 +118,36 @@
         </div>
       </section>
 
-      <section class="detail-body">
-        <div class="detail-about">
-          <h2>About</h2>
-          <div class="detail-about__content" id="company-about"></div>
-          <a
-            class="btn btn--secondary detail-visit"
-            href="#"
-            id="company-website"
-          >Visit website</a>
-        </div>
+      <div class="detail-divider-line" aria-hidden="true"></div>
 
-        <div class="detail-attributes">
+      <section class="detail-content">
+        <aside class="detail-attributes" aria-label="Company attributes">
           <div class="detail-attribute">
             <span class="detail-attribute__label">Integration</span>
-            <span class="pill pill--light pill-yesno">YES</span>
+            <span class="pill pill--light">Yes</span>
           </div>
+          <div class="detail-attribute__divider" aria-hidden="true"></div>
           <div class="detail-attribute">
             <span class="detail-attribute__label">Partner</span>
-            <span class="pill pill--light pill-yesno">YES</span>
+            <span class="pill pill--light">Yes</span>
           </div>
+          <div class="detail-attribute__divider" aria-hidden="true"></div>
           <div class="detail-attribute">
             <span class="detail-attribute__label">Regions</span>
             <div class="pill-row" id="company-regions"></div>
           </div>
+          <div class="detail-attribute__divider" aria-hidden="true"></div>
           <div class="detail-attribute">
             <span class="detail-attribute__label">Categories</span>
             <div class="pill-row" id="company-categories"></div>
           </div>
-        </div>
+          <a class="btn btn--secondary detail-attribute__button" href="#" id="company-visit">Visit website</a>
+        </aside>
+
+        <section class="detail-about">
+          <h2>About</h2>
+          <div class="detail-about__content" id="company-about"></div>
+        </section>
       </section>
 
       <div class="detail-divider-line" aria-hidden="true"></div>
@@ -168,7 +168,118 @@
         <a class="btn btn--secondary" href="#">Become a partner</a>
       </section>
     </main>
+    <footer class="thread-footer" aria-label="Marketplace footer">
+      <div class="thread-footer__main">
+        <div class="thread-footer__inner">
+          <div class="thread-footer__columns">
+            <section class="thread-footer__column">
+              <h3>Product</h3>
+              <a href="#">Employee time tracking software</a>
+              <a href="#">Employee monitoring software</a>
+              <a href="#">Workforce management software</a>
+              <a href="#">Integrations</a>
+              <a href="#">Pricing <span class="thread-footer__badge">Free trial</span></a>
+              <h3>Compare Hubstaff with</h3>
+              <a href="#">Toggl</a>
+              <a href="#">Clockify</a>
+              <a href="#">Insightful</a>
+              <a href="#">Apploye</a>
+              <a href="#">ActivTrak</a>
+              <a href="#">Desktime</a>
+            </section>
+            <section class="thread-footer__column">
+              <h3>Features</h3>
+              <a href="#">Time tracker with screenshots</a>
+              <a href="#">Employee timesheet software</a>
+              <a href="#">GPS time clock</a>
+              <a href="#">Overtime tracker</a>
+              <a href="#">Time reporting</a>
+              <a href="#">Attendance tracker</a>
+              <a href="#">Web-based time tracker</a>
+              <a href="#">Activity log app</a>
+              <a href="#">Workforce analytics software</a>
+              <a href="#">Features overview</a>
+              <h3>Resources</h3>
+              <a href="#">Time tracking resources</a>
+              <a href="#">Resource hub</a>
+              <a href="#">Blog</a>
+              <a href="#">Help center</a>
+              <a href="#">Guiding principles</a>
+            </section>
+            <section class="thread-footer__column">
+              <h3>Solutions</h3>
+              <h4>By industry</h4>
+              <a href="#">Agencies</a>
+              <a href="#">Software Development</a>
+              <a href="#">Consulting</a>
+              <a href="#">See all industries</a>
+              <h4>By workforce</h4>
+              <a href="#">Fully remote</a>
+              <a href="#">Hybrid</a>
+              <a href="#">Field</a>
+              <h4>By type</h4>
+              <a href="#">SMB</a>
+              <a href="#">Enterprise</a>
+            </section>
+            <section class="thread-footer__column">
+              <h3>Company</h3>
+              <a href="#">About us</a>
+              <a href="#">Contact us</a>
+              <a href="#">Careers <span class="thread-footer__badge">Hiring</span></a>
+              <a href="#">Press</a>
+              <a href="#">Partners</a>
+              <a href="#">FAQ</a>
+              <a href="#">Status</a>
+              <h3>Apps Download</h3>
+              <a href="#">Mac time tracker</a>
+              <a href="#">Linux time tracker</a>
+              <a href="#">Chromebook time tracker</a>
+              <a href="#">Windows time tracker</a>
+              <a href="#">Android time tracker</a>
+              <a href="#">iOS time tracker</a>
+            </section>
+          </div>
+          <aside class="thread-footer__signup">
+            <h2>Ready to get started?</h2>
+            <input type="email" placeholder="Enter your work email" aria-label="Enter your work email" />
+            <button type="button">Create account</button>
+            <p class="thread-footer__disclaimer">
+              <span class="thread-footer__award">
+                <img src="https://www.figma.com/api/mcp/asset/ef757fad-4fc0-4e20-a7ad-c8ba96fd1abd" alt="G2 Leader Fall 2024" />
+                Leader Fall 2024
+              </span>
+              <span>No credit card required</span>
+            </p>
+            <div class="thread-footer__socials">
+              <h3>Connect</h3>
+              <div>
+                <a href="#" aria-label="Facebook"><img src="https://www.figma.com/api/mcp/asset/493de323-3e2e-4991-9ecc-454d94768eb7" alt="" /></a>
+                <a href="#" aria-label="Instagram"><img src="https://www.figma.com/api/mcp/asset/be674c7b-5145-4d94-b52c-56680871d19a" alt="" /></a>
+                <a href="#" aria-label="X"><img src="https://www.figma.com/api/mcp/asset/d67ef98a-f6e3-471f-8a02-28b332a5ef42" alt="" /></a>
+                <a href="#" aria-label="LinkedIn"><img src="https://www.figma.com/api/mcp/asset/5cad9147-faa1-439c-9c7a-3b716c592b43" alt="" /></a>
+                <a href="#" aria-label="YouTube"><img src="https://www.figma.com/api/mcp/asset/184a1969-673e-4b5e-b578-05e3597c1af0" alt="" /></a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="thread-footer__bottom">
+        <div class="thread-footer__bottom-inner">
+          <div class="thread-footer__copyright">
+            <img src="https://www.figma.com/api/mcp/asset/782ab5d9-a741-42b8-b465-2ded6c5944f8" alt="Hubstaff" />
+            <span>Copyright © 2024 Netsoft Holdings, LLC</span>
+          </div>
+          <nav class="thread-footer__legal" aria-label="Legal links">
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">GDPR compliance</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
     <script src="content/about/about-data.js"></script>
+    <script src="company-icons.js"></script>
+    <script src="card-component.js"></script>
     <script src="data.js"></script>
     <script>
       const STORAGE_KEY = "marketplaceCompanies";
@@ -339,81 +450,79 @@ By connecting Hubstaff with your tools, you can automate activity updates, strea
         }
       };
 
-      const renderCard = (company, showBadge) => {
-        const link = document.createElement("a");
-        link.className = "card-link";
-        link.href = `company.html?slug=${company.slug || company.id}`;
-        link.setAttribute("aria-label", `${company.name} details`);
-        link.addEventListener("keydown", (event) => {
-          if (event.key === " ") {
-            event.preventDefault();
-            link.click();
-          }
-        });
+      const renderCard = window.renderMarketplaceCard;
+      const parseCompanyParam = (params) => {
+        const raw = params.get("company");
+        if (!raw) return null;
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return null;
+          return parsed;
+        } catch {
+          return null;
+        }
+      };
 
-        const card = document.createElement("article");
-        card.className = "card" + (showBadge ? " card--badge" : "");
+      const mergeCompanyData = (payload, fallback) => {
+        if (!payload && fallback) return fallback;
+        if (!payload) return null;
 
-        const header = document.createElement("div");
-        header.className = "card__header";
+        const source = fallback || {};
+        return {
+          ...source,
+          ...payload,
+          id: payload.id || source.id || "",
+          slug:
+            payload.slug ||
+            source.slug ||
+            payload.id ||
+            source.id ||
+            slugify(payload.name || source.name || ""),
+          name: payload.name || source.name || "",
+          logo: payload.logo || source.logo || "",
+          description: payload.description || source.description || "",
+          website: payload.website || source.website || "#",
+          categories: Array.isArray(payload.categories)
+            ? payload.categories
+            : source.categories || [],
+          regions: Array.isArray(payload.regions)
+            ? payload.regions
+            : source.regions || [],
+        };
+      };
 
-        const img = document.createElement("div");
-        img.className = "card__img";
-        if (company.logo) {
-          img.style.backgroundImage = `url(${company.logo})`;
-          img.classList.add("card__img--logo");
+      const renderCompanyLogo = (companyData) => {
+        const logo = document.getElementById("company-logo");
+        if (!logo) return;
+
+        logo.innerHTML = "";
+        logo.classList.remove("card__img--logo", "card__img--fallback");
+        logo.style.backgroundImage = "none";
+
+        if (companyData.logo) {
+          logo.style.backgroundImage = `url(${companyData.logo})`;
+          logo.classList.add("card__img--logo");
+          return;
         }
 
-        const title = document.createElement("h3");
-        title.textContent = company.name;
-
-        header.appendChild(img);
-        header.appendChild(title);
-
-        if (showBadge) {
-          const badge = document.createElement("img");
-          badge.className = "card__badge";
-          badge.src =
-            "https://www.figma.com/api/mcp/asset/aeec2aef-78bb-4d3f-8299-0fb3741c1d25";
-          badge.alt = "";
-          header.appendChild(badge);
+        if (typeof window.createMarketplaceCompanyIcon === "function") {
+          const iconKey =
+            companyData.id || companyData.slug || companyData.name || "company";
+          logo.appendChild(window.createMarketplaceCompanyIcon(iconKey));
+          return;
         }
 
-        const description = document.createElement("p");
-        description.textContent = company.description || "";
-
-        const categories = document.createElement("div");
-        categories.className = "pill-row";
-        company.categories.forEach((category) => {
-          const pill = document.createElement("span");
-          pill.className = "pill pill--dark";
-          pill.textContent = category;
-          categories.appendChild(pill);
-        });
-
-        const regions = document.createElement("div");
-        regions.className = "pill-row";
-        company.regions.forEach((region) => {
-          const pill = document.createElement("span");
-          pill.className = "pill pill--light";
-          pill.textContent = region;
-          regions.appendChild(pill);
-        });
-
-        card.appendChild(header);
-        card.appendChild(description);
-        card.appendChild(categories);
-        card.appendChild(regions);
-        link.appendChild(card);
-        return link;
+        logo.classList.add("card__img--fallback");
       };
 
       const companies = loadCompanies();
       const params = new URLSearchParams(window.location.search);
       const slug = params.get("slug");
-      const company = companies.find(
+      const routedCompany = parseCompanyParam(params);
+      const foundCompany = companies.find(
         (item) => item.slug === slug || item.id === slug
       );
+      const company = mergeCompanyData(routedCompany, foundCompany);
 
       if (company) {
         document.title = `${company.name} | Hubstaff Marketplace`;
@@ -421,18 +530,15 @@ By connecting Hubstaff with your tools, you can automate activity updates, strea
         document.getElementById("company-description").textContent =
           company.description || "";
         loadAboutMarkdown(company.id, company.name);
-        const logo = document.getElementById("company-logo");
-        if (company.logo) {
-          logo.style.backgroundImage = `url(${company.logo})`;
-          logo.classList.add("card__img--logo");
-        }
-        const website = document.getElementById("company-website");
-        website.href = company.website;
+        renderCompanyLogo(company);
         const learn = document.getElementById("company-learn");
         learn.href = company.website;
         const regions = document.getElementById("company-regions");
         regions.innerHTML = "";
-        company.regions.forEach((region) => {
+        const normalizedRegions = company.regions.includes("ALL")
+          ? ["All regions"]
+          : company.regions;
+        normalizedRegions.forEach((region) => {
           const pill = document.createElement("span");
           pill.className = "pill pill--light";
           pill.textContent = region;
@@ -446,6 +552,8 @@ By connecting Hubstaff with your tools, you can automate activity updates, strea
           pill.textContent = category;
           categories.appendChild(pill);
         });
+        const visit = document.getElementById("company-visit");
+        visit.href = company.website;
       }
 
       const featuredList = document.getElementById("featured-list");
